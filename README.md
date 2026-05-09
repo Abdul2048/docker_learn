@@ -1,16 +1,7 @@
 <div align="center">
 
-# 🐳 Docker — Complete One-Shot Notes
+# 🐳 Docker by me(ABID)
 
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)
-
-> **End-to-end Docker lecture notes** — from core concepts to production-ready containerization.  
-> Covers Images, Containers, Networking, Volumes, Dockerfile, Docker Compose, and Docker Hub.
-
-</div>
 
 ---
 
@@ -1390,11 +1381,11 @@ Browser → localhost:5050 → Node.js App (GET /get-users, POST /add-user)
 
 <div align="center">
 
-### 📚 Notes compiled from Docker One-Shot Lecture — Parts 1 & 2
 
-![Made with ❤️](https://img.shields.io/badge/Made%20with-%E2%9D%A4%EF%B8%8F-red?style=flat-square)
-![Docker](https://img.shields.io/badge/Topic-Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 
-> _These notes cover Docker end-to-end — from the "it works on my machine" problem to production-ready multi-container deployments._
+[ MASTER BLASTER ABID ]
+
+
+
 
 </div>
