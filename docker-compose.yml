@@ -1,0 +1,6 @@
+# Single service: build the image from this folder and publish port 3000.
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"

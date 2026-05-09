@@ -1,0 +1,16 @@
+{
+  "name": "docker-learn-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tiny demo app for practicing Docker and Compose",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}
