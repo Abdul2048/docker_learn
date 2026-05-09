@@ -2,13 +2,14 @@
 
 # 🐳 Docker by me(ABID)
 
+</div>
 
 ---
 
 ## 📖 Table of Contents
 
 | # | Topic |
-|---|-------|
+|:--|:-----:|
 | 1 | [Why Docker?](#1-why-docker-the-problem-it-solves) |
 | 2 | [What is Docker?](#2-what-is-docker) |
 | 3 | [Docker Container](#3-docker-container) |
