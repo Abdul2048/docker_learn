@@ -356,6 +356,7 @@ docker stop <container-name or id>
 
 > ⚠️ **Critical difference:**
 > - `docker run` = creates a **brand new** container every time
+> - `docker run --rm` = when the container exits, Docker removes that container automatically.
 > - `docker start` = restarts an **existing** stopped container (your files are intact)
 
 ---
@@ -843,10 +844,36 @@ services:
 
 > 📌 **No network block needed** — Docker Compose automatically creates a shared default network for all services in the file.
 
+### Building images with Docker Compose
+
+- In the YAML, a service either uses **`image: nginx`** (pull a ready-made image) or **`build: .`** / **`build: ./my-service`** (build from a **Dockerfile** in that context).
+- **`docker compose build`** — builds every service that has **`build:`**. Does **not** start containers. Use the same **`-f`** as for **`up`** if the file is not the default name:
+
+```bash
+docker compose build
+docker compose -f mongodb.yaml build
+```
+
+- **`docker compose up --build`** — **rebuilds** those images **then** starts the stack. Use this after you change the Dockerfile or copied app files so containers don’t keep running an old image.
+
+```bash
+docker compose up --build
+docker compose -f mongodb.yaml up -d --build
+```
+
+- **`up`** without **`--build`** still **builds once** if the image is **missing**; it does **not** force a fresh build when the image already exists locally.
+- Optional: **`docker compose build --no-cache`** — ignore layer cache (slower, useful when debugging a broken build).
+
 ### Docker Compose Commands
 
 ```bash
-# Start all containers (detached)
+# Build images only (services with build: in the YAML)
+docker compose -f mongodb.yaml build
+
+# Start all containers (detached); rebuild first if you changed the Dockerfile / code
+docker compose -f mongodb.yaml up -d --build
+
+# Start detached without forcing rebuild (reuses existing images)
 docker compose -f mongodb.yaml up -d
 
 # Stop and remove all containers + network
@@ -1390,3 +1417,105 @@ Browser → localhost:5050 → Node.js App (GET /get-users, POST /add-user)
 
 
 </div>
+
+---
+
+## General project folder structure (this repo)
+
+Use a layout like this for a small Node app you containerize from the repo root:
+
+```text
+your-project/
+├── Dockerfile              # build instructions (often beside compose)
+├── docker-compose.yml      # optional; defines services, ports, build context
+├── .dockerignore           # optional; shrinks build context / speeds builds
+├── app/                    # application source (example)
+│   ├── package.json
+│   └── server.js
+└── README.md
+```
+
+**Next steps after the files exist**
+
+1. **Docker Compose (from repo root)**  
+   - Start Docker Desktop.  
+   - Run: `docker compose up --build`  `or` `docker compose build , docker compose up`
+   -if there are many .yaml and you want to run particular .yaml then use this command to build `docker compose -f <my-stack.yaml> build` `or` `docker compose -f my-stack.yaml up --build`
+   - Open the app in the browser (e.g. **http://localhost:3000** if you map `3000:3000`).  
+   - Stop: `Ctrl+C`, then `docker compose down`.
+
+2. **Direct build and run (no Compose)**  
+   - Start Docker Desktop.  
+   - Build: `docker build -t your-image-name .`  
+   - Run: `docker run --rm -p 3000:3000 your-image-name`  
+   - Open the same URL; if port 3000 is busy on the host, use e.g. `-p 3001:3000` and open **http://localhost:3001**.  
+   - Stop: `Ctrl+C` in the terminal where the container runs (or `docker stop` with the container name/id).
+
+---
+
+## Naming the image and the container (examples)
+
+### Plain Docker
+
+```bash
+# Build and name the image
+docker build -t myshop-api:1.0 .
+
+# Run and name the container (uses that image)
+docker run --name myshop-api-container --rm -p 3000:3000 myshop-api:1.0
+```
+
+- **Image:** `myshop-api:1.0`
+- **Container:** `myshop-api-container`
+
+### Docker Compose (`docker-compose.yml`)
+
+```yaml
+services:
+  api:
+    build: .
+    image: myshop-api:1.0        # name/tag of the built image
+    container_name: myshop-api   # name of the running container
+    ports:
+      - "3000:3000"
+```
+
+```bash
+docker compose up -d --build
+```
+
+### Compose without `container_name` (auto-generated container name)
+
+```yaml
+services:
+  api:
+    build: .
+    image: myshop-api:1.0
+    ports:
+      - "3000:3000"
+```
+
+Compose still tags the image as `myshop-api:1.0`, but the **container** name looks like `foldername-api-1` (from the project directory + service name).
+
+### Pull-only image + named container
+
+```yaml
+services:
+  web:
+    image: nginx:alpine
+    container_name: my-nginx
+    ports:
+      - "8080:80"
+```
+
+No `build:` — the **image** is `nginx:alpine`; the **container** is `my-nginx`.
+
+### Quick reference
+
+| Goal | How |
+|------|-----|
+| Name the **image** | `docker build -t name:tag` or `image:` under the service in Compose |
+| Name the **container** | `docker run --name ...` or `container_name:` in Compose |
+
+**Note:** `container_name` fixes a single instance name; for multiple replicas of the same service you usually omit it.
+

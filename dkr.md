@@ -5,9 +5,7 @@ This document traces how **HTTP traffic** reaches the Node app.
 ## 1. How the `web` container starts
 
 1. **Docker Compose** builds an image from the `Dockerfile` in the project root (`build: .`).
-2. The **Dockerfile** runs a multi-stage build:
-   - **Stage `deps`**: copies `app/package.json`, runs `npm install --omit=dev`, produces `node_modules`.
-   - **Stage `runner`**: copies `node_modules` from `deps`, copies all of `app/` into `/app`, switches to a non-root user, and sets **`CMD ["node", "server.js"]`**.
+2. The **Dockerfile** uses **Node 20 Alpine**, copies **`app/package.json`** first and runs **`npm install --omit=dev`** (so dependency installs stay cached when only code changes), then copies **`app/`**, sets **`NODE_ENV=production`**, and starts **`node server.js`** on port **3000**.
 3. Compose starts the **`web`** service from that image. No extra services or env vars are required.
 
 ## 2. Browser → app (port mapping)

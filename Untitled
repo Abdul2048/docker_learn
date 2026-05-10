@@ -1,1 +1,1 @@
-C:\Project\docker_learn
+COPY app/package.json ./ — Only the manifest is copied first. That way, if you change only application code and not dependencies, Docker can reuse the cached npm install layer.
